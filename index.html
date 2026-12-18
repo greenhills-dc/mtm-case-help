@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTM 症例管理 の使い方</title>
+    <meta name="description" content="MTM 症例管理の使い方を、7つの段に分けた19本の短い動画で紹介します。1人ぶんの個別症例スライドと、医院全体の全体症例スライドを、1つのアプリで作れます。">
+    <link rel="icon" href="icon.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+            color: #333;
+            background: #f5f5f7;
+        }
+        .container { max-width: 880px; margin: 0 auto; padding: 40px 16px 56px; }
+        header { text-align: center; margin-bottom: 32px; }
+        header img { width: 96px; height: 96px; margin-bottom: 12px; }
+        header h1 { font-size: 1.7em; font-weight: 700; line-height: 1.35; color: #1d1d1f; }
+        header p { color: #515154; font-size: 1.02em; margin-top: 10px; text-align: left; }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .card h2 { font-size: 1.15em; color: #1d1d1f; margin-bottom: 10px; }
+        .guide ul { list-style: none; }
+        .guide li { padding-left: 1.1em; text-indent: -1.1em; }
+        .guide li::before { content: "・"; }
+        .guide li + li { margin-top: 4px; }
+        .guide a { color: #b35200; font-weight: 700; }
+        .guide .flow-head { margin-top: 10px; color: #1d1d1f; }
+        .guide ol.flow { list-style: decimal; padding-left: 1.8em; margin: 4px 0 10px; }
+        .guide ol.flow li { padding-left: 0.2em; text-indent: 0; }
+        .guide ol.flow li::before { content: none; }
+        .see { font-size: 0.82em; color: #6e6e73; margin: 3px 0 0 14px; line-height: 1.5; }
+        .see a { color: #b35200; }
+        .related ul { list-style: none; }
+        .related li + li { margin-top: 10px; }
+        .related a { color: #b35200; font-weight: 700; }
+        .related .desc { display: block; color: #515154; font-size: 0.92em; line-height: 1.55; }
+        .related .note { color: #6e6e73; font-size: 0.88em; margin-bottom: 10px; }
+        .notice {
+            margin-top: 14px; padding: 10px 14px; border-radius: 8px;
+            background: #fff6ee; border: 1px solid #f0b46e; color: #5a3300;
+        }
+        .notice a { color: #b35200; font-weight: 700; }
+        /* .screen に overflow: hidden を付けない（Safari で全画面にすると動画が見えなくなるため。角の丸みは video と .wait に付ける） */
+        .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #18202a; border-radius: 8px; }
+        video { display: block; width: 100%; height: 100%; background: #18202a; border-radius: 8px; }
+        video:fullscreen { border-radius: 0; }
+        video:-webkit-full-screen { border-radius: 0; }
+        .screen .wait {
+            position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 6px; border-radius: 8px; color: #e8e8ed; text-align: center; padding: 16px;
+        }
+        .screen .wait b { font-size: 1.3em; letter-spacing: 0.1em; }
+        .screen .wait span { font-size: 0.9em; color: #b8bcc4; }
+        .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 14px; }
+        .now .num { color: #d9660a; font-weight: 700; font-size: 0.95em; }
+        .now .name { font-size: 1.2em; font-weight: 700; color: #1d1d1f; }
+        .vid-error { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #fff4e5; border: 1px solid #f0b46e; color: #6b3d00; font-size: 0.95em; }
+        .vid-error button { font: inherit; font-size: 0.92em; margin-left: 8px; padding: 2px 12px; border-radius: 6px; border: 1px solid #d2a26a; background: #fff; cursor: pointer; }
+        .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+        .controls button {
+            font: inherit; font-size: 0.92em; padding: 6px 14px; border-radius: 8px;
+            border: 1px solid #d2d2d7; background: #fff; color: #1d1d1f; cursor: pointer;
+        }
+        .controls button:hover:not(:disabled) { background: #f0f0f3; }
+        .controls button:disabled { color: #b0b0b5; cursor: default; }
+        .controls label { font-size: 0.92em; color: #515154; margin-left: auto; cursor: pointer; }
+        .controls input { margin-right: 6px; }
+        ol.list { list-style: none; }
+        ol.list li + li { margin-top: 6px; }
+        .chapter {
+            display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+            font: inherit; color: inherit; background: #fff; cursor: pointer;
+            border: 1px solid #e3e3e8; border-radius: 10px; padding: 10px 14px;
+        }
+        .chapter:hover { background: #f7f7fa; }
+        .chapter.on { border-color: #d9660a; background: #fff6ee; }
+        .chapter .thumb {
+            flex: none; position: relative; width: 112px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden;
+            background: #e8e8ed; display: flex; align-items: center; justify-content: center;
+        }
+        .chapter .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .chapter .thumb .wait { color: #86868b; font-size: 0.75em; }
+        .chapter .num { color: #d9660a; font-weight: 700; font-size: 0.92em; margin-right: 8px; }
+        .chapter .tag {
+            display: inline-block; font-size: 0.75em; font-weight: 700; line-height: 1.4; padding: 1px 8px; border-radius: 99px;
+            margin-right: 6px; vertical-align: 1px; border: 1px solid;
+        }
+        .chapter .tag.mac { color: #1d1d1f; border-color: #86868b; background: #f0f0f3; }
+        .chapter .tag.win { color: #0b4f8a; border-color: #6aa3d8; background: #eef5fc; }
+        .chapter .tag.move { color: #fff; border-color: #d9660a; background: #d9660a; }
+        .part h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 1.25em; }
+        .part h2 .step {
+            flex: none; align-self: center; display: inline-flex; align-items: center; justify-content: center;
+            width: 1.7em; height: 1.7em; border-radius: 50%; background: #d9660a; color: #fff; font-size: 0.8em;
+        }
+        .part h2 .sub { font-size: 0.78em; font-weight: 400; color: #6e6e73; }
+        .part .intro { color: #515154; font-size: 0.95em; margin-bottom: 12px; }
+        .part .intro strong { color: #1d1d1f; }
+        .chapter .body { flex: 1; min-width: 0; }
+        .chapter .name { display: block; font-weight: 700; color: #1d1d1f; }
+        .chapter .sum { display: block; color: #6e6e73; font-size: 0.88em; line-height: 1.5; }
+        .chapter .time { flex: none; text-align: right; color: #6e6e73; font-size: 0.9em; font-variant-numeric: tabular-nums; }
+        .chapter .time span { display: block; }
+        .chapter .time .state { font-size: 0.85em; color: #86868b; }
+        .chapter.ready .time .state { display: none; }
+        .chapter:focus-visible, .controls button:focus-visible { outline: 3px solid #2f7fd8; outline-offset: 2px; }
+        details summary { cursor: pointer; font-weight: 700; color: #1d1d1f; }
+        #text p { color: #515154; font-size: 0.95em; margin-top: 10px; }
+        #text .text-head { color: #1d1d1f; font-weight: 700; }
+        /* 出来上がりの見本（全体症例スライド） */
+        .sample .lead { color: #515154; font-size: 0.95em; }
+        .sample .notice { margin: 0 0 12px; font-size: 0.92em; }
+        .sample h3 { font-size: 1em; color: #1d1d1f; margin: 16px 0 8px; }
+        .sample .dl { list-style: none; }
+        .sample .dl li + li { margin-top: 8px; }
+        .sample .dl a { color: #b35200; font-weight: 700; }
+        .sample .dl .desc { display: block; color: #6e6e73; font-size: 0.88em; line-height: 1.5; }
+        .shots li { min-width: 0; }
+        .shots { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px; }
+        .shot { display: block; text-decoration: none; color: inherit; border: 1px solid #e3e3e8; border-radius: 8px; overflow: hidden; background: #fff; }
+        .shot:hover { border-color: #d9660a; }
+        .shot:focus-visible { outline: 3px solid #2f7fd8; outline-offset: 2px; }
+        .shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #e8e8ed; }
+        .shot .cap { display: block; padding: 5px 8px 6px; font-size: 0.78em; line-height: 1.4; color: #515154; }
+        .shot .cap b { color: #d9660a; margin-right: 6px; }
+        .shot .cap { word-break: keep-all; overflow-wrap: anywhere; }   /* 「咬合面観写真 10代」のような区切りで折り返す */
+        .viewer { position: fixed; inset: 0; z-index: 10; background: rgba(20, 22, 26, 0.94); display: flex; flex-direction: column; }
+        .viewer .bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; color: #e8e8ed; }
+        .viewer .bar .title { flex: 1; min-width: 0; font-size: 0.92em; line-height: 1.4; }
+        .viewer .bar .title b { color: #ffb36b; margin-right: 8px; font-variant-numeric: tabular-nums; }
+        .viewer button {
+            font: inherit; font-size: 0.92em; padding: 6px 14px; border-radius: 8px; cursor: pointer;
+            border: 1px solid #6e6e73; background: #2c2f36; color: #fff;
+        }
+        .viewer button:disabled { color: #6e6e73; cursor: default; }
+        .viewer button:focus-visible { outline: 3px solid #6aa3d8; outline-offset: 2px; }
+        .viewer .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px; }
+        .viewer .stage img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; }
+        .viewer .nav { display: flex; justify-content: center; gap: 12px; padding: 10px 12px 14px; }
+        .viewer .hint { color: #b8bcc4; font-size: 0.8em; text-align: center; padding-bottom: 10px; }
+        footer { text-align: center; color: #86868b; font-size: 0.85em; margin-top: 32px; }
+        footer p + p { margin-top: 8px; }
+        footer a { color: #515154; }
+        footer .old { font-size: 1.1em; }
+        @media (max-width: 520px) {
+            .container { padding-top: 28px; }
+            header h1 { font-size: 1.35em; }
+            .card { padding: 14px; }
+            .controls label { margin-left: 0; width: 100%; }
+            /* 狭い幅では、サムネイルの下に長さを置き、説明の文に幅を残す */
+            .chapter { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr; gap: 4px 10px; padding: 10px 12px; align-items: start; }
+            .chapter .thumb { grid-column: 1; grid-row: 1; width: 76px; margin-top: 4px; }
+            .chapter .time { grid-column: 1; grid-row: 2; text-align: center; font-size: 0.8em; }
+            .chapter .body { grid-column: 2; grid-row: 1 / span 2; }
+            .chapter .time .state { display: none; }   /* 準備中はサムネイルの枠に出ている */
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <img src="icon.png" alt="">
+        <h1>MTM 症例管理 の使い方</h1>
+        <p>MTM 症例管理は、患者さんごとに入れた内容から、1人ぶんの「個別症例スライド」と、医院全体の「全体症例スライド」を、1つのアプリで作れます。OP育成セミナーの受講者の方にも、100症例の症例報告に取り組む医院の方にもお使いいただけます。院内の共有フォルダを保存場所にすると、院内の何台ものパソコンで使えます。使い方を、7つの段に分けた19本の短い動画で紹介します（全部で約37分）。</p>
+    </header>
+
+    <section class="card guide">
+        <h2>どこから見ればよいか</h2>
+        <ul>
+            <li>はじめての方は、<a href="#1-1">1-1</a> のあと、お使いのパソコンに合わせて <a href="#1-2">1-2（Mac）</a>か <a href="#1-3">1-3（Windows）</a>をご覧ください。インストールが済んだら、<a href="#2-1">2 患者を入れる</a>へ進みます。</li>
+        </ul>
+        <p class="flow-head">おすすめの進め方です。一度入れた内容が、個別症例スライドにも全体症例スライドにも使われます。</p>
+        <ol class="flow">
+            <li>患者さんを入れる（<a href="#2-1">2 患者を入れる</a>）</li>
+            <li>患者さんごとに、個別症例スライドを出す（<a href="#5-1">5-1</a>・<a href="#5-3">5-3</a>）</li>
+            <li>人数がたまってきたら、全体症例の表で確かめる（<a href="#3-1">3 全体症例の表</a>）</li>
+            <li>咬合面観写真を、年代ごとに並べる（<a href="#4-1">4 咬合面観写真</a>）</li>
+            <li>全体症例スライドを出す（<a href="#5-2">5-2</a>）</li>
+        </ol>
+        <ul>
+            <li>院内の何台ものパソコンで使う方は、<a href="#6-1">6 複数台で使う</a>もご覧ください。うまくいかないときは、<a href="#7-1">7 困ったとき</a>をご覧ください。</li>
+            <li>出来上がる全体症例スライドと Excel は、<a href="#sample">出来上がりの見本</a>で見られます。</li>
+        </ul>
+        <p class="notice">今まで「宿題作成アプリ」を使っていた方は、はじめに <a href="#1-4">1-4 宿題作成アプリから乗り換える方へ</a> をご覧ください。</p>
+    </section>
+
+    <section class="card">
+        <div class="screen">
+            <video id="player" controls playsinline preload="metadata" hidden></video>
+            <div class="wait" id="wait"><b id="wait-title">準備中</b><span id="wait-note">この動画は、ただいま準備中です。下の「説明を文字で読む」で、同じ内容を読めます。</span></div>
+        </div>
+        <div class="now"><span class="num" id="now-num"></span><span class="name" id="now-name"></span></div>
+        <p class="vid-error" id="vid-error" role="alert" hidden>動画を読み込めませんでした。ページを再読み込みしてください。直らないときは、別のブラウザでお試しください。<button type="button" id="reload">再読み込み</button></p>
+        <div class="controls">
+            <button type="button" id="prev">前の動画</button>
+            <button type="button" id="next">次の動画</button>
+            <button type="button" id="to-text">説明を文字で読む ↓</button>
+            <label><input type="checkbox" id="auto" checked>終わったら次の動画を続けて再生する</label>
+        </div>
+    </section>
+
+    <section class="card part" id="part1">
+        <h2><span class="step">1</span>はじめに<span class="sub">インストールと、乗り換える方へ</span></h2>
+        <p class="intro">アプリの入手のしかたは、セミナーや医院からの案内をご覧ください。1-2 と 1-3 は、お使いのパソコンに合わせて、<strong>Mac か Windows のどちらか一方だけ</strong>をご覧ください。続けて再生するときは、1-1 のあと 2-1 へ進み、5-3 で終わります（約24分）。1-2〜1-4 と、6 複数台で使う・7 困ったとき は、要るときに選んでご覧ください。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="0" id="v1-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">1-1</span><span class="name">MTM 症例管理でできること</span><span class="sum">個別症例スライドと全体症例スライドを1つのアプリで作れることと、おすすめの進め方を紹介します。</span></span>
+                <span class="time"><span class="len">1分42秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="1" id="v1-2">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">1-2</span> <span class="tag mac">Mac の方</span><span class="name">Mac：インストールと最初の起動</span><span class="sum">Mac をお使いの方はこちらです。インストールして、最初の起動で保存場所を決めます。</span></span>
+                <span class="time"><span class="len">2分07秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="2" id="v1-3">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">1-3</span> <span class="tag win">Windows の方</span><span class="name">Windows：インストールと最初の起動</span><span class="sum">Windows をお使いの方はこちらです。Edge でダウンロードが止められたときの進め方も紹介します。</span></span>
+                <span class="time"><span class="len">2分00秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="3" id="v1-4">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">1-4</span> <span class="tag move">乗り換える方</span><span class="name">宿題作成アプリから乗り換える方へ</span><span class="sum">今までの症例がそのまま見えることと、今までのアプリと一緒に使うときの注意です。</span></span>
+                <span class="time"><span class="len">1分25秒</span><span class="state">準備中</span></span>
+            </button></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part2">
+        <h2><span class="step">2</span>患者を入れる<span class="sub">1人ぶんの症例の入力</span></h2>
+        <p class="intro">患者さんを作り、初診時から再評価までの内容を入れます。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="4" id="v2-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">2-1</span><span class="name">新しい患者を作る</span><span class="sum">「＋ 新しい患者」から患者さんを作り、症例概要を入れます。</span></span>
+                <span class="time"><span class="len">1分51秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="5" id="v2-2">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">2-2</span><span class="name">初診時の写真と検査</span><span class="sum">初診時の写真、X線と予後判定、歯周検査を入れます。</span></span>
+                <span class="time"><span class="len">1分57秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="6" id="v2-3">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">2-3</span><span class="name">う蝕リスク（DMFT・カリオグラム）</span><span class="sum">DMFT とカリオグラムを入れます。合計が合わないときの知らせも紹介します。</span></span>
+                <span class="time"><span class="len">1分06秒</span><span class="state">準備中</span></span>
+            </button>
+                <p class="see">う蝕リスクの記録には、CRIA というアプリもあります（ページの下の<a href="#related">「関連するサイト」</a>へ）。</p></li>
+            <li><button type="button" class="chapter" data-i="7" id="v2-4">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">2-4</span><span class="name">再評価1・再評価2と、その先</span><span class="sum">再評価で入れる項目、前回の内容の引き継ぎ、再評価3以降の足し方です。</span></span>
+                <span class="time"><span class="len">1分59秒</span><span class="state">準備中</span></span>
+            </button></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part3">
+        <h2><span class="step">3</span>全体症例の表<span class="sub">医院全体の表と Excel</span></h2>
+        <p class="intro">医院の患者さん全員を1つの表で見て、値を確かめます。Excel への書き出しと取り込みもできます。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="8" id="v3-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">3-1</span><span class="name">全体症例の表の見方と用途</span><span class="sum">医院の患者さん全員の進み具合を、1つの表で見ます。用途の切り替えと、担当者の編集も紹介します。</span></span>
+                <span class="time"><span class="len">2分13秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="9" id="v3-2">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">3-2</span><span class="name">表で値を入れる・確かめる</span><span class="sum">表の上で直接入力します。色の付いた欄の意味を紹介します。</span></span>
+                <span class="time"><span class="len">1分28秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="10" id="v3-3">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">3-3</span><span class="name">Excel への書き出しと取り込み</span><span class="sum">Excel に書き出す、Excel から取り込む、取り込みを元に戻す、の3つです。</span></span>
+                <span class="time"><span class="len">2分18秒</span><span class="state">準備中</span></span>
+            </button>
+                <p class="see">「Excel に書き出す…」で書き出した Excel の見本を、<a href="sample/overall_sheet.xlsx" download="100症例の症例報告_入力シート_見本歯科クリニック_20261216.xlsx">ダウンロード</a>できます（作りものの見本です。ページの下の<a href="#sample">「出来上がりの見本」</a>へ）。</p></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part4">
+        <h2><span class="step">4</span>咬合面観写真<span class="sub">年代ごとの咬合面観写真</span></h2>
+        <p class="intro">全体症例スライドに入れる、咬合面観写真を整えます。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="11" id="v4-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">4-1</span><span class="name">咬合面観写真を年代ごとに並べる</span><span class="sum">患者さんごとの上顎・下顎の咬合面観写真を入れ、向きと並び順を整えます。</span></span>
+                <span class="time"><span class="len">2分13秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="12" id="v4-2">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">4-2</span><span class="name">D-PLoT の完成組写真を使う</span><span class="sum">D-PLoT で作った完成組写真を年代ごとに入れ、見出しの人数や DMFT を直します。</span></span>
+                <span class="time"><span class="len">1分19秒</span><span class="state">準備中</span></span>
+            </button>
+                <p class="see">D-PLoT については、ページの下の<a href="#related">「関連するサイト」</a>へ。</p></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part5">
+        <h2><span class="step">5</span>スライドを出す<span class="sub">個別症例スライドと全体症例スライド</span></h2>
+        <p class="intro">1人ぶんの個別症例スライドと、医院全体の全体症例スライドを出します。スライドを提出したり、院外で発表したりする前には、5-3 もご覧ください。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="13" id="v5-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">5-1</span><span class="name">個別症例スライドを出す</span><span class="sum">MTMステージを選んで、個別症例スライドを出します。まとめて出力と長期経過のスライドも紹介します。</span></span>
+                <span class="time"><span class="len">1分56秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="14" id="v5-2">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">5-2</span><span class="name">全体症例スライドを出す</span><span class="sum">医院全体の全体症例スライドを出します。写真の背景の色も選べます。</span></span>
+                <span class="time"><span class="len">2分02秒</span><span class="state">準備中</span></span>
+            </button>
+                <p class="see">出来上がる全体症例スライドの見本を、1枚ずつ見られます（ページの下の<a href="#sample">「出来上がりの見本」</a>へ）。</p></li>
+            <li><button type="button" class="chapter" data-i="15" id="v5-3">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">5-3</span><span class="name">個人情報を守ってスライドを出す</span><span class="sum">氏名を通し番号とイニシャルに替え、顔写真に目線を入れてスライドを出します。</span></span>
+                <span class="time"><span class="len">1分56秒</span><span class="state">準備中</span></span>
+            </button></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part6">
+        <h2><span class="step">6</span>複数台で使う<span class="sub">院内の何台ものパソコンで</span></h2>
+        <p class="intro">院内の共有フォルダを保存場所にすると、院内の何台ものパソコンでこのアプリを使えます。受付でも診療室でも、どのパソコンからでも同じ患者さんの記録を開いて、入力の続きができます。Mac と Windows の混在でも使えます。続けて再生には入りません。要るときに選んでご覧ください。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="16" id="v6-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">6-1</span><span class="name">院内の何台ものパソコンで使う</span><span class="sum">院内の共有フォルダを保存場所にして、院内の何台ものパソコンで使います。</span></span>
+                <span class="time"><span class="len">2分15秒</span><span class="state">準備中</span></span>
+            </button></li>
+            <li><button type="button" class="chapter" data-i="17" id="v6-2">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">6-2</span><span class="name">2台で同じ患者を開いたとき</span><span class="sum">2台のパソコンで同じ患者さんを開いたときの知らせと、そのときの選び方です。</span></span>
+                <span class="time"><span class="len">2分14秒</span><span class="state">準備中</span></span>
+            </button></li>
+        </ol>
+    </section>
+
+    <section class="card part" id="part7">
+        <h2><span class="step">7</span>困ったとき<span class="sub">困ったとき</span></h2>
+        <p class="intro">うまくいかないときの進め方をまとめます。続けて再生には入りません。困ったときに選んでご覧ください。</p>
+        <ol class="list">
+            <li><button type="button" class="chapter" data-i="18" id="v7-1">
+                <span class="thumb"><span class="wait">準備中</span></span>
+                <span class="body"><span class="num">7-1</span><span class="name">困ったときは</span><span class="sum">保存や出力ができないとき、写真が入らないときなどの進め方をまとめます。</span></span>
+                <span class="time"><span class="len">2分37秒</span><span class="state">準備中</span></span>
+            </button></li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <details id="text-box">
+            <summary>この動画の説明を文字で読む</summary>
+            <div id="text"></div>
+        </details>
+    </section>
+
+    <section class="card sample" id="sample">
+        <h2>出来上がりの見本（全体症例スライドと Excel）</h2>
+        <p class="notice">すべて作りものの見本です（医院・患者さんは実在しません）。咬合面観写真は、見本のため全員に同じ模型の写真を使い、年代と並び順の字（例「20代-3」）を入れています。</p>
+        <p class="lead">作りものの医院「見本歯科クリニック」の患者さん46人で、MTM 症例管理 0.8.3 の「全体症例スライドを出力…」から出した全体症例スライド（29枚）です。出すスライドは窓のはじめの選び方のまま、写真の背景は白です。小さい画像を押すと、大きく見られます。</p>
+        <h3>全体症例スライド（29枚）</h3>
+        <ol class="shots">
+            <li><a class="shot" href="sample/slide-01.jpg" data-n="1" data-title="表紙　症例発表（全体）"><img src="sample/thumb-01.jpg" width="480" height="360" loading="lazy" alt="1枚目　表紙　症例発表（全体）"><span class="cap"><b>1</b><span class="w">表紙</span></span></a></li>
+            <li><a class="shot" href="sample/slide-02.jpg" data-n="2" data-title="症例発表（全体）　咬合面観写真　10代"><img src="sample/thumb-02.jpg" width="480" height="360" loading="lazy" alt="2枚目　症例発表（全体）　咬合面観写真　10代"><span class="cap"><b>2</b><span class="w">咬合面観写真</span> <span class="w">10代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-03.jpg" data-n="3" data-title="症例発表（全体）　咬合面観写真　20代"><img src="sample/thumb-03.jpg" width="480" height="360" loading="lazy" alt="3枚目　症例発表（全体）　咬合面観写真　20代"><span class="cap"><b>3</b><span class="w">咬合面観写真</span> <span class="w">20代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-04.jpg" data-n="4" data-title="症例発表（全体）　咬合面観写真　30代"><img src="sample/thumb-04.jpg" width="480" height="360" loading="lazy" alt="4枚目　症例発表（全体）　咬合面観写真　30代"><span class="cap"><b>4</b><span class="w">咬合面観写真</span> <span class="w">30代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-05.jpg" data-n="5" data-title="症例発表（全体）　咬合面観写真　40代"><img src="sample/thumb-05.jpg" width="480" height="360" loading="lazy" alt="5枚目　症例発表（全体）　咬合面観写真　40代"><span class="cap"><b>5</b><span class="w">咬合面観写真</span> <span class="w">40代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-06.jpg" data-n="6" data-title="症例発表（全体）　咬合面観写真　50代"><img src="sample/thumb-06.jpg" width="480" height="360" loading="lazy" alt="6枚目　症例発表（全体）　咬合面観写真　50代"><span class="cap"><b>6</b><span class="w">咬合面観写真</span> <span class="w">50代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-07.jpg" data-n="7" data-title="症例発表（全体）　咬合面観写真　60代"><img src="sample/thumb-07.jpg" width="480" height="360" loading="lazy" alt="7枚目　症例発表（全体）　咬合面観写真　60代"><span class="cap"><b>7</b><span class="w">咬合面観写真</span> <span class="w">60代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-08.jpg" data-n="8" data-title="症例発表（全体）　咬合面観写真　70代"><img src="sample/thumb-08.jpg" width="480" height="360" loading="lazy" alt="8枚目　症例発表（全体）　咬合面観写真　70代"><span class="cap"><b>8</b><span class="w">咬合面観写真</span> <span class="w">70代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-09.jpg" data-n="9" data-title="症例発表（全体）　咬合面観写真　80代"><img src="sample/thumb-09.jpg" width="480" height="360" loading="lazy" alt="9枚目　症例発表（全体）　咬合面観写真　80代"><span class="cap"><b>9</b><span class="w">咬合面観写真</span> <span class="w">80代</span></span></a></li>
+            <li><a class="shot" href="sample/slide-10.jpg" data-n="10" data-title="症例発表（全体）　実施人数"><img src="sample/thumb-10.jpg" width="480" height="360" loading="lazy" alt="10枚目　症例発表（全体）　実施人数"><span class="cap"><b>10</b><span class="w">実施人数</span></span></a></li>
+            <li><a class="shot" href="sample/slide-11.jpg" data-n="11" data-title="症例発表（全体）　DMFT（初診時）"><img src="sample/thumb-11.jpg" width="480" height="360" loading="lazy" alt="11枚目　症例発表（全体）　DMFT（初診時）"><span class="cap"><b>11</b><span class="w">DMFT（初診時）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-12.jpg" data-n="12" data-title="症例発表（全体）　PCR"><img src="sample/thumb-12.jpg" width="480" height="360" loading="lazy" alt="12枚目　症例発表（全体）　PCR"><span class="cap"><b>12</b><span class="w">PCR</span></span></a></li>
+            <li><a class="shot" href="sample/slide-13.jpg" data-n="13" data-title="症例発表（全体）　BOP"><img src="sample/thumb-13.jpg" width="480" height="360" loading="lazy" alt="13枚目　症例発表（全体）　BOP"><span class="cap"><b>13</b><span class="w">BOP</span></span></a></li>
+            <li><a class="shot" href="sample/slide-14.jpg" data-n="14" data-title="症例発表（全体）　PPD 4mm以上"><img src="sample/thumb-14.jpg" width="480" height="360" loading="lazy" alt="14枚目　症例発表（全体）　PPD 4mm以上"><span class="cap"><b>14</b><span class="w">PPD 4mm以上</span></span></a></li>
+            <li><a class="shot" href="sample/slide-15.jpg" data-n="15" data-title="症例発表（全体）　PPD 6mm以上"><img src="sample/thumb-15.jpg" width="480" height="360" loading="lazy" alt="15枚目　症例発表（全体）　PPD 6mm以上"><span class="cap"><b>15</b><span class="w">PPD 6mm以上</span></span></a></li>
+            <li><a class="shot" href="sample/slide-16.jpg" data-n="16" data-title="症例発表（全体）　う蝕を避ける可能性"><img src="sample/thumb-16.jpg" width="480" height="360" loading="lazy" alt="16枚目　症例発表（全体）　う蝕を避ける可能性"><span class="cap"><b>16</b><span class="w">う蝕を避ける可能性</span></span></a></li>
+            <li><a class="shot" href="sample/slide-17.jpg" data-n="17" data-title="症例発表（全体）　歯周病新分類（初診日）"><img src="sample/thumb-17.jpg" width="480" height="360" loading="lazy" alt="17枚目　症例発表（全体）　歯周病新分類（初診日）"><span class="cap"><b>17</b><span class="w">歯周病新分類（初診日）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-18.jpg" data-n="18" data-title="症例発表（全体）　撮影・検査の時間（1/4）"><img src="sample/thumb-18.jpg" width="480" height="360" loading="lazy" alt="18枚目　症例発表（全体）　撮影・検査の時間（1/4）"><span class="cap"><b>18</b><span class="w">撮影・検査の時間（1/4）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-19.jpg" data-n="19" data-title="症例発表（全体）　撮影・検査の時間（2/4）"><img src="sample/thumb-19.jpg" width="480" height="360" loading="lazy" alt="19枚目　症例発表（全体）　撮影・検査の時間（2/4）"><span class="cap"><b>19</b><span class="w">撮影・検査の時間（2/4）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-20.jpg" data-n="20" data-title="症例発表（全体）　撮影・検査の時間（3/4）"><img src="sample/thumb-20.jpg" width="480" height="360" loading="lazy" alt="20枚目　症例発表（全体）　撮影・検査の時間（3/4）"><span class="cap"><b>20</b><span class="w">撮影・検査の時間（3/4）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-21.jpg" data-n="21" data-title="症例発表（全体）　撮影・検査の時間（4/4）"><img src="sample/thumb-21.jpg" width="480" height="360" loading="lazy" alt="21枚目　症例発表（全体）　撮影・検査の時間（4/4）"><span class="cap"><b>21</b><span class="w">撮影・検査の時間（4/4）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-22.jpg" data-n="22" data-title="時間の集計　口腔内写真"><img src="sample/thumb-22.jpg" width="480" height="360" loading="lazy" alt="22枚目　時間の集計　口腔内写真"><span class="cap"><b>22</b><span class="w">時間の集計</span> <span class="w">口腔内写真</span></span></a></li>
+            <li><a class="shot" href="sample/slide-23.jpg" data-n="23" data-title="時間の集計　デンタルX線"><img src="sample/thumb-23.jpg" width="480" height="360" loading="lazy" alt="23枚目　時間の集計　デンタルX線"><span class="cap"><b>23</b><span class="w">時間の集計</span> <span class="w">デンタルX線</span></span></a></li>
+            <li><a class="shot" href="sample/slide-24.jpg" data-n="24" data-title="時間の集計　歯周組織検査"><img src="sample/thumb-24.jpg" width="480" height="360" loading="lazy" alt="24枚目　時間の集計　歯周組織検査"><span class="cap"><b>24</b><span class="w">時間の集計</span> <span class="w">歯周組織検査</span></span></a></li>
+            <li><a class="shot" href="sample/slide-25.jpg" data-n="25" data-title="時間の集計　口腔内写真（平均）"><img src="sample/thumb-25.jpg" width="480" height="360" loading="lazy" alt="25枚目　時間の集計　口腔内写真（平均）"><span class="cap"><b>25</b><span class="w">時間の集計</span> <span class="w">口腔内写真（平均）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-26.jpg" data-n="26" data-title="時間の集計　デンタルX線（平均）"><img src="sample/thumb-26.jpg" width="480" height="360" loading="lazy" alt="26枚目　時間の集計　デンタルX線（平均）"><span class="cap"><b>26</b><span class="w">時間の集計</span> <span class="w">デンタルX線（平均）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-27.jpg" data-n="27" data-title="時間の集計　歯周組織検査（平均）"><img src="sample/thumb-27.jpg" width="480" height="360" loading="lazy" alt="27枚目　時間の集計　歯周組織検査（平均）"><span class="cap"><b>27</b><span class="w">時間の集計</span> <span class="w">歯周組織検査（平均）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-28.jpg" data-n="28" data-title="時間の集計　口腔内写真（目標の達成）"><img src="sample/thumb-28.jpg" width="480" height="360" loading="lazy" alt="28枚目　時間の集計　口腔内写真（目標の達成）"><span class="cap"><b>28</b><span class="w">時間の集計</span> <span class="w">口腔内写真（目標の達成）</span></span></a></li>
+            <li><a class="shot" href="sample/slide-29.jpg" data-n="29" data-title="時間の集計　デンタルX線（目標の達成）"><img src="sample/thumb-29.jpg" width="480" height="360" loading="lazy" alt="29枚目　時間の集計　デンタルX線（目標の達成）"><span class="cap"><b>29</b><span class="w">時間の集計</span> <span class="w">デンタルX線（目標の達成）</span></span></a></li>
+        </ol>
+        <h3>ダウンロード</h3>
+        <ul class="dl">
+            <li><a href="sample/overall_slides.pptx" download="症例発表（全体）_見本歯科クリニック_20261216.pptx">全体症例スライド（PowerPoint、29枚、約2.5MB）</a>
+                <span class="desc">PowerPoint で開くと、グラフの色や文字を直せることも試せます。</span></li>
+            <li><a href="sample/overall_sheet.xlsx" download="100症例の症例報告_入力シート_見本歯科クリニック_20261216.xlsx">「Excel に書き出す…」で書き出した Excel（46人分、約0.5MB）</a>
+                <span class="desc">JOF の入力シートの形で、患者さん1人が1枚のシートです（窓のはじめの選び方の「100症例の症例報告の入力シート」）。氏名は入りません。カルテNo. の欄には患者IDが入ります。</span></li>
+        </ul>
+    </section>
+
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="スライドを大きく見る" hidden>
+        <div class="bar">
+            <span class="title" id="viewer-title"></span>
+            <button type="button" id="viewer-close">閉じる ✕</button>
+        </div>
+        <div class="stage"><img id="viewer-img" alt=""></div>
+        <div class="nav">
+            <button type="button" id="viewer-prev">← 前のスライド</button>
+            <button type="button" id="viewer-next">次のスライド →</button>
+        </div>
+    </div>
+
+    <section class="card related" id="related">
+        <h2>関連するサイト</h2>
+        <p class="note">医院のアプリ紹介サイトと、以前のアプリの使い方のページです（新しいタブで開きます）。</p>
+        <ul>
+            <li><a href="https://greenhills-dc.github.io/apps/d-plot.html" target="_blank" rel="noopener">D-PLoT（口腔内規格写真プロッター）</a>
+                <span class="desc">写真フォルダから、口腔内規格写真をまとめて作る、Mac・Windows のアプリです。</span></li>
+            <li><a href="https://greenhills-dc.github.io/apps/cria.html" target="_blank" rel="noopener">CRIA（う蝕リスク入力支援）</a>
+                <span class="desc">唾液検査の記録、スコアの算出、経年の管理をまとめて行う、iPhone・iPad・Mac・Windows のアプリです。年齢と DMFT からスコアを算出します。</span></li>
+            <!-- 以前のサイトの場所は、この1か所だけに書いてある（README.md の「以前のサイトへのリンク」） -->
+            <li><a id="old-site" href="https://greenhills-dc.github.io/op-homework-help/" target="_blank" rel="noopener">以前のアプリ（宿題作成アプリ）の使い方はこちら</a>
+                <span class="desc">今までの「宿題作成アプリ」の使い方の動画のページです。</span></li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>動画には音声が入っています。音を出せないときは、「説明を文字で読む」で同じ内容を読めます。</p>
+        <p><a href="https://greenhills-dc.github.io/">greenhills-dc</a></p>
+    </footer>
+</div>
+<script>
+    // 19本の題・長さ・説明の文（台本の「読み上げ」）。動画は 番号.mp4、サムネイルは 番号.jpg
+    const videos = [{"no": "1-1", "title": "MTM 症例管理でできること", "len": "1分42秒", "text": ["MTM 症例管理の使い方をご紹介します。", "このアプリでは、患者さんごとに、写真や検査の値を入れていきます。入れた内容から、OP育成セミナーの宿題のフォーマットで、1人ぶんの PowerPoint を作れます。このアプリでは、これを「個別症例スライド」と呼びます。日付や年齢などは自動で入るので、写真や表を手で並べる手間がなくなります。", "入れた患者さんは、症例一覧に並びます。MTMステージごとに、あといくつ入力が残っているかが分かります。", "上の帯の「全体症例」を押すと、医院の患者さん全員を1つの表で見られます。", "表は、OP育成セミナーにも、100症例の症例報告にも使えます。「用途」で切り替えます。切り替えても、入れた値は消えません。", "表からは、医院全体の症例発表のスライドを作れます。これを「全体症例スライド」と呼びます。", "人数やグラフ、年代ごとの咬合面観写真のスライドも、アプリが並べます。", "おすすめの進め方です。患者さんを入れたら、1人ずつ個別症例スライドを出します。人数がたまってきたら、全体症例の表で確かめ、咬合面観写真を年代ごとに並べて、全体症例スライドを出します。一度入れた内容が、どちらのスライドにも使われます。", "院内の共有フォルダを保存場所にすると、院内の何台ものパソコンで使えます。", "このあとの動画で、インストール、患者の入れ方、表の使い方、スライドの出し方を、順にご紹介します。"], "next": 4, "prev": -1}, {"no": "1-2", "title": "Mac：インストールと最初の起動", "len": "2分07秒", "text": ["Mac をお使いの方の、インストールと最初の起動です。アプリの入手のしかたは、セミナーや医院からの案内をご覧ください。", "受け取ったファイルを開きます。「MTM 症例管理」のアイコンを、アプリケーションのフォルダへドラッグします。", "初めて開くと、開発元を確かめられないという内容の警告が出ます。これは、このアプリに Apple の署名を付けていないためで、故障ではありません。ここでは「完了」を押して、いったん閉じます。", "次に、「システム設定」の「プライバシーとセキュリティ」を開き、下のほうにある「このまま開く」を押します。", "確認の窓で、もう一度「このまま開く」を選び、Mac のパスワードを入れると開きます。この操作が要るのは、最初の1回だけです。", "この操作は、セミナーや医院から案内された、正しい配布ファイルに限って行ってください。", "初めて開くと、「症例の保存場所」という窓が出ます。患者さんの写真や検査の値を、どこに保存するかを決めます。", "1台で使うときは、「このパソコンの中（お勧め）」を押します。保存先は、ホームのフォルダの中の「MTM症例データ」です。", "院内の共有フォルダを使うときは、「院内の共有フォルダなど、場所を自分で選ぶ」を押して、場所を選びます。共有フォルダの使い方は、第6段でご紹介します。", "iCloud などのクラウドと同期されるフォルダは、お勧めしません。患者さんの情報が、院外のサーバーにも保存されるためです。", "続いて、「見本の症例を入れました」という知らせが出ます。", "症例一覧に、見本の患者「見本 花子」が入っています。作りものの患者さんです。開いて中を見たり、スライドの出力を試したりできます。", "要らなくなったら、Finder で保存場所を開いて、「1234_見本 花子」のフォルダを消してください。", "保存場所は、あとから症例一覧の「保存場所を変更…」で変えられます。"], "next": 4, "prev": 0}, {"no": "1-3", "title": "Windows：インストールと最初の起動", "len": "2分00秒", "text": ["Windows をお使いの方の、インストールと最初の起動です。アプリの入手のしかたは、セミナーや医院からの案内をご覧ください。", "Microsoft Edge でダウンロードすると、保存が止められることがあります。そのときは、次の順に進めます。", "ファイル名の行にマウスを載せ、右に出る「…」を押して、「保存」を選びます。", "確認の窓は右側が切れているので、窓の下のつまみを右へ動かします。", "切れて見えている青い「削除」は押さないでください。ファイルが削除されます。", "「削除」の右の矢印を押し、「保持する」を押します。", "一覧に「ファイルを開く」が出たら、押します。", "青い画面が出たら、「詳細情報」を押し、続いて「実行」を押します。この画面は出ないこともあります。", "変更を許可するかを聞かれたら、「はい」を押します。", "あとは、画面の案内に沿って進めます。この操作は、セミナーや医院から案内された、正しい配布ファイルに限って行ってください。", "インストールが終わると、アプリが開きます。次からは、デスクトップのアイコンか、スタートメニューから開きます。", "最初に開いたときは、「症例の保存場所」という窓が出ます。患者さんの写真や検査の値を、どこに保存するかを決めます。", "1台で使うときは、「このパソコンの中（お勧め）」を押します。保存先は、ユーザーのフォルダの中の「MTM症例データ」です。", "院内の共有フォルダを使うときは、「院内の共有フォルダなど、場所を自分で選ぶ」を押します。OneDrive などのクラウドと同期されるフォルダは、お勧めしません。", "続いて、「見本の症例を入れました」という知らせが出ます。症例一覧に、見本の患者「見本 花子」が入っています。操作を試すのに使えます。", "要らなくなったら、エクスプローラーで保存場所を開いて、「1234_見本 花子」のフォルダを消してください。"], "next": 4, "prev": 0}, {"no": "1-4", "title": "宿題作成アプリから乗り換える方へ", "len": "1分25秒", "text": ["今まで「宿題作成アプリ」を使っていた方へのご案内です。", "MTM 症例管理を初めて開くと、今までのアプリの保存場所が見つかれば、その場所をそのまま使います。今までの症例が、症例一覧に並びます。このときは、保存場所を尋ねる窓は出ません。", "1人ぶんの入力のページは、今までとほぼ同じです。", "スライドを出すページの名前は、「個別症例スライドの出力」に変わりました。", "変わったのは、上の帯です。新しい患者は、上の帯の「＋ 新しい患者」から作ります。「全体症例」で、医院全体の表に切り替えます。", "症例概要に「担当者」と「全体症例の集計に含める」が増えました。全体症例の集計に使います。スライドには出ません。", "入力した内容は、今までどおり自動で保存されます。", "今までのアプリも、残しておいて構いません。同じ保存場所を使うので、どちらで入れた内容も、もう一方で見られます。MTM 症例管理で増えた項目は、今までのアプリには出ませんが、消えることはありません。", "ただし、同じ患者さんを、2つのアプリで同時に開かないでください。今までのアプリには、同時に開いたときの知らせがありません。"], "next": 4, "prev": 0}, {"no": "2-1", "title": "新しい患者を作る", "len": "1分51秒", "text": ["新しい患者さんを入れます。上の帯の、青い「＋ 新しい患者」を押します。", "「新しい患者」という窓が出ます。「患者ID」と「氏名」を入れます。", "保存場所には、「患者ID_氏名」という名前のフォルダができます。患者IDか氏名の、どちらか一方だけでも作れます。", "フリガナは、あとからでも入れられます。氏名を出さずにスライドを作るときの、イニシャルに使います。", "「作成」を押すと、その患者さんの入力の画面が開きます。最初は「症例概要」のページです。", "患者IDは、患者さんを見分けるためのものです。スライドには出ません。", "フリガナを、姓と名の間を空けて入れると、横にイニシャルが出ます。", "「通し番号」は、氏名の代わりに出す番号です。空のままでも、出力のときに自動で付きます。", "生年月日と初診日を入れると、年齢が自動で出ます。初診日は、左の一覧の「初診時」のページの日付と同じものです。", "性別を選びます。", "「担当者」は、一覧から選ぶか、名前を入れます。「全体症例の集計に含める」にチェックを入れると、医院全体の集計に入ります。どちらもスライドには出ません。", "主訴、現病歴、既往歴、現症、診断を入れます。", "入れた内容は、自動で保存されます。上の帯の「保存」を押して保存することもできます。", "全体症例の表を見ているときに「＋ 新しい患者」を押すと、生年月日、性別、担当者も一緒に入れられます。作った患者さんは表に足され、表の画面のままです。", "同じ名前の患者さんがすでにいるときは、そのことが知らされて、二重には作られません。"], "next": 5, "prev": 0}, {"no": "2-2", "title": "初診時の写真と検査", "len": "1分57秒", "text": ["左の一覧の「初診時」を押します。上に日付を入れます。初診時は、すべての項目が個別症例スライドに出力されます。", "「写真・セルフケア」のタブです。規格写真4枚法、9枚法、染め出し写真の枠があります。", "完成した組写真があるときは、「選ぶ…」で選ぶか、枠の上へドラッグして入れます。コピーした画像は「貼り付け」で入れられます。", "1枚ずつの写真から組写真を作るときは、「組写真を作る…」を押します。写真をこの画面にドラッグするか、「写真を追加…」で選びます。枠から枠へドラッグすると、写真が入れ替わります。並べ終えたら、「この組写真を使う」を押します。", "顔写真の目もとや、写り込んだ氏名は、「目線・隠す…」で隠します。くわしくは、第5段の「個人情報を守ってスライドを出す」でご紹介します。", "セルフケアの欄に、歯磨きの回数や、使っている用具を入れます。", "「X線・予後判定」のタブです。デンタルX線写真の完成画像を入れます。", "予後判定の表は、セルをクリックするたびに、good、questionable、hopeless と変わります。クリックしたままドラッグすると、通ったセルも同じ判定になります。歯番をクリックすると、欠損に切り替わります。", "「歯周検査」のタブです。ポケットチャートとプラークチャートを、別々の画像で入れるか、1枚にまとまった画像で入れるかを選びます。", "検査値を入れます。4〜5ミリと6ミリ以上を入れると、4ミリ以上は合計で自動で入ります。PISA は、分かる場合だけで構いません。", "歯周病の分類を選びます。", "撮影と検査にかかった時間を、分と秒で入れます。全体症例の時間の集計に使います。用途が「100症例の症例報告」のときは、この枠は出ません。"], "next": 6, "prev": 4}, {"no": "2-3", "title": "う蝕リスク（DMFT・カリオグラム）", "len": "1分06秒", "text": ["「う蝕リスク」のタブです。", "D、M、F と、現在歯数を入れます。DMFT も入れます。DMFT を入れると、歯科疾患実態調査の同じ年代の平均と比べて、う蝕経験のスコアが自動で決まります。", "D、M、F の合計と DMFT が合わないときは、橙色で知らせが出ます。「合計を DMFT に入れる」を押すと、合計で置き換えます。入れた値のままにすることもできます。", "過去1年間に新しいう蝕があったときは、ここにチェックを入れます。", "カリオグラムのスコアを選びます。う蝕経験のスコアは、「DMFTから自動」にチェックを入れると、DMFT から自動で決まります。", "カリオグラムの結果の、う蝕を避ける可能性を、数で入れます。全体症例の集計に使います。スライドには出ません。", "カリオグラムの円グラフは、画面を画像にして入れます。"], "next": 7, "prev": 5}, {"no": "2-4", "title": "再評価1・再評価2と、その先", "len": "1分59秒", "text": ["次は再評価です。左の一覧の「再評価1」を押します。再評価1で個別症例スライドに出るのは、染め出し写真とセルフケア、歯周検査、カリオグラムです。", "再評価1では、規格写真の撮影は不要です。枠に「不要」と出ます。", "X線写真と予後判定も不要です。空のままで構いません。", "DMFT も不要です。空のままにすると、初診時の DMFT でう蝕経験のスコアが決まります。", "カリオグラムのスコアは、「前回のスコアをコピー」で、前の時の値を写してから直せます。", "再評価2は、初診時と同じく、すべての項目が個別症例スライドに出ます。", "予後判定は、「前回の判定を引き継ぐ」を押すと、初診時の判定を写せます。変わった所だけを直します。", "X線写真を撮り直していないときは、「初診時のX線写真を代用する」にチェックを入れます。", "このほかに、治療計画、歯周病リスク評価、考察のページがあります。歯周病リスク評価は、OHIS か PRA のどちらかを選びます。選んだ方だけが、個別症例スライドに入ります。", "再評価3より先は、左の一覧の下の「＋ 再評価を追加…」で足します。名前は、番号、日付、自由な名前から選べます。入れる項目は再評価2と同じです。", "足した再評価は、「この MTMステージを削除…」で消せます。", "再評価3から先は、個別症例スライドには出ません。「個別症例スライドの出力」のページの、長期経過のスライドに入ります。", "症例一覧の「残り」の数で、その MTMステージまでの個別症例スライドに、あといくつ入力が残っているかが分かります。すべて入れると「完了」と出ます。"], "next": 8, "prev": 6}, {"no": "3-1", "title": "全体症例の表の見方と用途", "len": "2分13秒", "text": ["上の帯の「全体症例」を押します。保存場所にいる患者さんが、1人1行の表で並びます。", "表の上は、「集計の設定」「表の表示」「出力」の3つの段に分かれています。", "「医院名」に入れた名前は、全体症例スライドや、書き出す Excel に入ります。", "「用途」では、この保存場所を、OP育成セミナーに使うか、100症例の症例報告に使うかを選びます。切り替えても、入力した値は消えません。その用途で使わない項目を隠すだけです。", "100症例の症例報告にすると、表の上に、目安の人数と、あと何人かが出ます。撮影と検査の時間の欄は隠れます。", "「集計する範囲」に日付を入れると、初診日がその範囲の患者さんだけを、人数やスライド、Excel の対象にします。空のままなら、全員が対象です。", "「担当者の編集…」では、担当者の一覧を整えます。追加、名前の変更、削除、並び順の変更ができます。名前を変えると、その担当の患者さんの担当者も、まとめて書き換わります。並び順は、時間の集計の、担当者別の順になります。", "表の左端の「集計に含める」にチェックのある患者さんが、集計の対象です。見本の症例は、はじめからチェックを外してあります。", "表のすぐ上に、集計の対象の人数と、初期治療中、再評価1済み、再評価2済みの人数が出ます。", "「表の表示」の段は、表の見え方を変えるだけで、集計には影響しません。「表示する MTMステージ」では、PCR や BOP などの検査値を、どの時点の値で表に出すかを選びます。", "「表示する患者」では、進み具合で、表に並べる患者さんを絞れます。", "「チェックを付ける」と「チェックを外す」は、表に出ている患者さん全員の「集計に含める」を、まとめて付けたり外したりします。", "列の見出しを押すと、その列で並べ替えられます。", "行をクリックして選び、「選んだ患者を開く」を押すと、その患者さんの入力の画面に移ります。上の帯の「全体症例」で、表に戻れます。"], "next": 9, "prev": 7}, {"no": "3-2", "title": "表で値を入れる・確かめる", "len": "1分28秒", "text": ["表の欄は、その場で入力できます。欄をダブルクリックするか、欄を選んで打ち始めます。入力はすぐ、その患者さんの症例に保存されます。", "性別、担当者、計測方法、歯周病の分類などは、一覧から選べます。", "時間は、分と秒を、コロンで区切って入れます。", "灰色の欄は、自動で計算する値か、その時点では不要の項目です。", "DMFT は、D、M、F をそろえると、合計が自動で入ります。4ミリ以上も、4〜5ミリと6ミリ以上をそろえると、合計が自動で入ります。", "赤い欄は、読めない値です。マウスを重ねると、理由が出ます。", "橙色の欄は、再評価の日付が空なのに、その理由が選ばれていない患者さんです。「再評価1が空の理由」の一覧から選びます。", "DMFT が、D、M、F の合計と違うと、「DMFT の確認」という窓が出ます。「合計に直す」か、「入れた値のままにする」を選びます。", "合計と違う DMFT の欄は、黄色になります。表の下の「この患者だけ表示する」を押すと、その患者さんだけに絞って確かめられます。", "赤や橙の欄の数も、表の下に出ます。スライドや Excel を出す前に、ここが空になっているかを確かめてください。"], "next": 10, "prev": 8}, {"no": "3-3", "title": "Excel への書き出しと取り込み", "len": "2分18秒", "text": ["以前は、Excel のデータを JOF に送ると、グラフにして返してもらえました。このアプリでは、グラフもスライドも、その場で作れます。そのため、Excel を送る必要はありません。", "Excel は、値をまとめて確かめたり、Excel で入れた値を取り込んだりするのに使えます。", "「出力」の段の、「Excel に書き出す…」を押します。書き出す Excel は、JOF の入力シートの形です。", "「入力シートの形」を選びます。77期 OP育成セミナーの入力シートか、100症例の症例報告の入力シートです。", "「書き出す患者」は、集計に含める患者さん全員か、表で選んでいる患者さんだけかを選びます。", "患者さん1人が、1枚のシートになります。氏名は書き出しません。カルテNo. の欄には、患者IDが入ります。", "「保存する場所を選ぶ…」を押して、保存する場所を決めます。保存の窓は、初めは書類のフォルダが開きます。次からは、前に選んだ場所が開きます。", "「Excel に書き出しました」と出たら、できあがりです。", "反対に、入力シートの Excel から、値を取り込むこともできます。「Excel から取り込む…」を押して、ファイルを選びます。", "取り込む前に、確認の窓が出ます。シートのカルテNo. と、患者IDを照らし合わせます。新しく作る患者さんと、値を入れる患者さんの人数、変わる項目の一覧が出ます。", "シートが空の項目は、取り込みません。今の値とシートの値が食い違う項目は、「シートの値にする」か「今の値を残す」かを選べます。はじめは、「今の値を残す」になっています。", "「取り込む」を押します。新しく作った患者さんは、氏名が空です。表の「氏名」の欄で入れてください。", "取り込む前の状態は、自動で控えてあります。取り込みをなかったことにしたいときは、「取り込みを元に戻す…」を押します。控えの一覧から、戻したい取り込みを選びます。", "「この取り込みの前に戻す」を押し、確認の窓で「元に戻す」を押します。その取り込みで新しく足された患者さんは、一覧から外れます。消えるのではなく、控えの中に移ります。戻したことも、もう一度この窓から取り消せます。"], "next": 11, "prev": 9}, {"no": "4-1", "title": "咬合面観写真を年代ごとに並べる", "len": "2分13秒", "text": ["全体症例スライドに使う、年代ごとの咬合面観写真を整えます。全体症例の「出力」の段の、「咬合面観写真…」を押します。", "「年代ごとの咬合面観写真」という窓が出ます。集計に含める患者さんを、初診時の年代ごとに並べます。左の一覧で、年代を選びます。", "1人ぶんの組は、上が上顎、下が下顎です。", "入力画面の規格写真4枚法を、このアプリで組んだ患者さんは、その咬合面観写真が自動で使われます。黄色の「4枚法」の印が付きます。", "ほかの写真を入れるときは、Mac は Finder から、Windows はエクスプローラーから、写真のファイルをドラッグします。1人の枠へは1枚か2枚、カードの並びへは3枚以上を落とすと、まとめて割り当てます。", "枠をクリックして選び、「写真を選ぶ…」で入れることもできます。", "何人ぶんもあるときは、「まとめて取り込む…」が便利です。写真を何枚か選ぶと、割り当ての確認の窓が出ます。ファイル名の順に、患者さん1人に2枚ずつ割り当てます。", "1人の2枚の順番は、はじめは、下顎、上顎の順です。D-PLoT の36枚法の、撮影の順番と同じです。", "写真のまだ無い患者さんだけに割り当てることもできます。鏡で撮った写真は、「鏡で撮った写真の向きを直す」にチェックを入れておくと、向きを直して入れます。よければ「取り込む」を押します。", "向きがずれているときは、写真を選んで、回転や反転のボタンで直します。「鏡の向きを直す」は、180度回して左右を反転します。", "「この年代の取り込んだ写真の向きを一度に直す」を押すと、その年代の取り込んだ写真すべてに、鏡の向きの直しを当てます。", "「外す」を押すと、その写真をスライドに使わなくなります。「4枚法の写真に戻す」と「染め出しの写真を使う」で、入力画面の写真に入れ替えることもできます。", "並び順は、左ほど状態の良い人になるように並べ替えます。組の見出しをドラッグするか、「左へ」「右へ」のボタンで動かします。", "入れた写真、向き、並び順は、すぐ保存されます。終わったら「閉じる」を押します。"], "next": 12, "prev": 10}, {"no": "4-2", "title": "D-PLoT の完成組写真を使う", "len": "1分19秒", "text": ["D-PLoT で、年代ごとの完成組写真を作ってあるときは、それをそのままスライドに使えます。", "左の一覧で年代を選び、窓の下の完成組写真の欄へ、画像をドラッグします。「追加…」で選んでも構いません。", "窓のほかの所へ落としても、完成組写真らしい画像なら、「完成組写真として入れますか」と尋ねます。左の年代の行の上へ落とすと、その年代へ入ります。", "完成組写真の入った年代は、患者さんごとの写真の代わりに、完成組写真を1枚ずつスライドにします。何枚でも入れられます。", "並び順は、「前へ」「後へ」で変えます。「外す」で、その年代から外します。元の画像のファイルは消えません。", "スライドの見出しの人数は、はじめは、その年代の患者さんの数です。完成組写真に写っている人数と違うときは、「スライドの見出し：人数」で直せます。", "平均 DMFT も、完成組写真の患者さんに合わせて入れられます。空欄なら、スライドには出ません。「自動に戻す」で、もとに戻ります。", "スライドの背景を白にしても、完成組写真の画像の中の、黒い地はそのままです。", "D-PLoT については、このページの下の、関連するサイトをご覧ください。"], "next": 13, "prev": 11}, {"no": "5-1", "title": "個別症例スライドを出す", "len": "1分56秒", "text": ["個別症例スライドを出します。左の一覧の、「個別症例スライドの出力」のページを開きます。", "どの MTMステージまでのスライドを出すかを選びます。「まとめて選ぶ」の、「初診時まで」「再評価1まで」「再評価2まで」のボタンで、要るスライドがまとめて選ばれます。", "1枚ずつ、チェックを付けたり外したりもできます。", "右側には、選んだスライドで、まだ入力されていない項目が出ます。未入力の項目があっても出力できます。その部分は、フォーマットのまま残ります。", "「氏名の出し方」は、スライドに患者さんの氏名をどう出すかを選びます。くわしくは、次の次の動画「個人情報を守ってスライドを出す」でご紹介します。", "「ワイド画面（16:9）で出力する」にチェックを入れると、横長のスライドになります。チェックが無ければ、元のフォーマットと同じ形です。", "「個別症例スライドを出力…」を押して、保存する場所を決めます。上の帯の「個別症例スライド…」を押しても同じです。", "「出力しました」と出たら、「開く」を押すと、PowerPoint で開けます。そのまま手直しすることもできます。", "何人ぶんかを一度に出すときは、症例一覧で、先頭の「選択」にチェックを入れます。一覧の上の、選択した症例の個別症例スライドを出力するボタンを押します。", "窓で、MTMステージと、氏名の出し方を選びます。「出力先を選ぶ…」で、出力するフォルダを選びます。出力先の窓は、初めは書類のフォルダが開きます。次からは、前に選んだフォルダが開きます。", "出力先に同じ名前のファイルがあるときは、上書きしてよいかを尋ねます。", "再評価3から先を入れた患者さんは、「長期経過のスライド」で、選んだ時点の記録を、時の順に並べたスライドを作れます。「長期経過のスライドを出力…」を押します。"], "next": 14, "prev": 12}, {"no": "5-2", "title": "全体症例スライドを出す", "len": "2分02秒", "text": ["医院全体の症例発表に使う、全体症例スライドを出します。全体症例の「出力」の段の、「全体症例スライドを出力…」を押します。", "スライドの題は、「症例発表（全体）」です。用途が100症例の症例報告のときは、「症例発表（100症例）」になります。", "窓の上に、何人で作るかが出ます。集計に含める患者さんで作ります。", "「出すスライド」で、要るスライドにチェックを入れます。表紙、年代ごとの咬合面観写真、実施人数、DMFT の散布図、PCR や BOP などの分布のグラフ、歯周病の分類の分布、撮影と検査の時間の表とグラフです。", "赤い字のスライドは、データが足りないため出せません。", "時間の表は、どの時点の時間を出すかと、患者さんの列を、通し番号にするか、患者IDにするかを選びます。", "咬合面観写真は、患者さんのいない年代も、手本どおり1枚ずつ出せます。", "「写真の背景」は、はじめは白です。黒にもできます。前に選んだ色を覚えています。", "氏名は、どのスライドにも出ません。グラフは PowerPoint のグラフなので、出したあとに、色や文字を直せます。", "「保存する場所を選ぶ…」を押します。保存の窓は、初めは書類のフォルダが開きます。次からは、前に選んだ場所が開きます。", "出力が終わると、何枚のスライドを出したかが出ます。通し番号の無い患者さんには、このとき番号が付きます。", "同じ名前のファイルを、このパソコンや、ほかのパソコンの PowerPoint で開いていると、「出力できません」と出ます。そのファイルを閉じてから出し直すか、別の名前か、別の場所を選んでください。", "用途が OP育成セミナーのときは、「時間の集計を見る…」で、撮影と検査の時間を、担当者別と医院全体で表にして見られます。スライドと同じ数字です。"], "next": 15, "prev": 13}, {"no": "5-3", "title": "個人情報を守ってスライドを出す", "len": "1分56秒", "text": ["スライドを提出したり、院外で発表したりするときは、患者さんの氏名を、通し番号とイニシャルに置き換え、顔写真に目線を入れることができます。", "症例概要の「フリガナ」に、姓と名の間を空けて入れると、イニシャルが自動で作られます。", "「通し番号」は、手で入れるか、「自動で付ける」を押して、ほかの症例と重ならない番号を入れます。", "「個別症例スライドの出力」のページの「氏名の出し方」で、出し方を選びます。通し番号とイニシャルにする、氏名を出さない、氏名をそのまま出す、の3つです。", "氏名を出さないときは、ファイル名にも氏名を使いません。スライドに入る氏名は、ファイル名の下の行で確かめられます。", "顔写真には目線を入れられます。写真の枠の「目線・隠す…」を押します。", "「目線を追加」で黒い帯が出ます。帯をドラッグして目の上に動かし、下のつまみで、幅、太さ、傾きを合わせます。", "画像の何もないところをドラッグすると、その範囲を隠す帯ができます。チャートや X線の画像に写り込んだ氏名も、同じ窓で隠せます。", "「決定」を押します。元の画像は書き換えられず、出力するスライドには、帯を焼き込んだ画像が入ります。", "写真や画像に写っている氏名や顔は、自動では隠れません。1枚ずつ、「目線・隠す…」で隠してください。", "症例一覧の「通し番号を自動で割り振る…」を押すと、番号のない症例に、まとめて番号が付きます。", "まとめて出力するときも、出力の前に、氏名の出し方を選べます。", "全体症例スライドには、氏名は出ません。", "書き出す Excel にも、氏名は入りません。カルテNo. の欄には、患者IDが入ります。", "以上で、MTM 症例管理の使い方のご紹介を終わります。"], "next": -1, "prev": 14}, {"no": "6-1", "title": "院内の何台ものパソコンで使う", "len": "2分15秒", "text": ["院内の共有フォルダを保存場所にすると、院内の何台ものパソコンで、このアプリを使えます。どのパソコンからでも、同じ患者さんの記録を開けます。Mac と Windows の混在でも使えます。", "共有フォルダは、院内のネットワークにつないだ NASや、いつも電源を入れているパソコンに作れます。パソコンの場合は、外付けのハードディスクなどをつなぎ、共有の設定をします。", "作り方は機器によって違うので、機器の説明書や、院内の機器を担当している方にご確認ください。", "共有フォルダの控え（バックアップ）も、忘れずに取ってください。", "症例一覧の、「保存場所を変更…」を押します。", "フォルダを選ぶ窓が出ます。院内の共有フォルダの中に、症例を置くフォルダを選びます。", "選んだ場所が、クラウドと同期されるフォルダのようなときは、知らせが出ます。患者さんの情報が院外のサーバーにも保存されるので、ふつうは「別の場所を選ぶ」を押して、選び直してください。", "今の保存場所に症例があると、「保存場所を変更」という窓が出ます。今までの症例を共有フォルダへ移すときは、「今の症例を新しい場所へ写す」を押します。写すだけで、今の場所の症例は消えません。", "写し終わると、保存場所が切り替わります。今までの保存場所のフォルダは、そのまま残っています。新しい場所で症例が開けることを確かめてから、要らなければ、自分で消してください。", "2台目からのパソコンでは、同じ共有フォルダを選び、「写さずに切り替える」を押します。2台目の見本の症例などを、共有フォルダへ写さないためです。", "どのパソコンでも、症例一覧の上の「保存場所」が、同じ共有フォルダになっていることを確かめてください。", "今と同じ場所を選んだときは、「選んだ場所は、いまの保存場所と同じ場所です。」と出て、何も変わりません。", "場所の名前がとても長いと、短い場所を勧める知らせが出ます。共有フォルダの中の、浅い所を選ぶと安心です。", "共有フォルダにつながっていないと、症例を開けません。アプリを開く前に、パソコンが共有フォルダにつながっていることを確かめてください。"], "next": 17, "prev": 15}, {"no": "6-2", "title": "2台で同じ患者を開いたとき", "len": "2分14秒", "text": ["2台のパソコンで、同じ患者さんを開いたときの動きです。", "ほかのパソコンで開いている患者さんを開こうとすると、「症例を開く」という窓が出ます。どのパソコンで開いているかが分かります。ふだんは、「やめる」を押して、相手が閉じるのを待ってください。", "「それでも開く」を押すと、2台で同時に開けます。", "先に保存した方の内容は、そのまま保存されます。あとから保存する方では、画面の下に「保存を保留しています」と出ます。相手の内容を、黙って上書きすることはありません。", "保留になったら、上の帯の「保存」を押します。「保存の確認」という窓で、3つから選びます。", "「他の内容を読み直す」は、相手が保存した内容を開き直します。ここで入れた内容は捨てます。", "「自分の内容で上書きする」は、ここで入れた内容で保存します。相手が保存した内容は消えます。", "「やめる」は、今は保存しません。あとで「保存」を押すと、もう一度選べます。", "迷ったら、「他の内容を読み直す」を選んで、相手の内容を確かめてから、入れ直すのが安全です。", "症例一覧と全体症例の表は、自分では新しくなりません。ほかのパソコンで足した患者さんや、変えた値は、上の帯の「症例一覧」や「全体症例」を押し直すと出ます。", "全体症例の表で、同じ患者さんの同じ欄を、2台で入れると、あとから入れた値が残ります。知らせは出ません。表で入れる前に、「全体症例」を押し直して、最新の表にしてください。同じ患者さんの入力は、担当を決めて、1台で行うと安心です。", "ほかのパソコンの PowerPoint で開いているスライドと、同じ名前で出力しようとすると、「出力できません」と出ます。相手に閉じてもらうか、別の名前か、別の場所へ出してください。", "アプリが途中で止まったあと、しばらくは、だれも開いていないのに、「開いています」と出ることがあります。そのパソコンで開いていないと分かっていれば、「それでも開く」で構いません。", "開いている知らせは、パソコンの時計を使います。院内のパソコンの時計は、合わせておいてください。"], "next": -1, "prev": 16}, {"no": "7-1", "title": "困ったときは", "len": "2分37秒", "text": ["困ったときの進め方をまとめます。", "画面の下に「保存できていません」と出たときは、入れた内容が、まだ保存されていません。共有フォルダを使っているときは、パソコンが共有フォルダにつながっているかを確かめて、上の帯の「保存」を押し直してください。入れた内容は、保存できるまで画面に残ります。", "保存できていないまま閉じようとすると、「終了の確認」の窓が出ます。「終了しない」を押して、保存できてから閉じてください。保存せずに終了すると、最後に保存したあとの入力は失われます。", "「保存を保留しています」と出たときは、ほかのパソコンで同じ患者さんが保存されています。上の帯の「保存」を押して、どうするかを選びます。くわしくは、第6段の「2台で同じ患者を開いたとき」をご覧ください。", "スライドや Excel を出すときに、「出力できません」や「書き出せません」と出たら、同じ名前のファイルを PowerPoint や Excel で開いていないかを確かめます。閉じてから出し直すか、別の名前か、別の場所を選んでください。", "「場所の名前が長すぎる」と出たときは、フォルダの階層の浅い、短い場所を選んでください。", "写真を落としても入らないときは、知らせの文を読んでください。zip などの圧縮ファイルの中の画像は、先に展開してから、展開した画像を落とします。フォルダは、開いて、中の画像を落とします。", "1つの枠に入る画像は1枚です。何枚か落とすと、最初の1枚だけが入ります。", "Excel の取り込みを戻したいときは、全体症例の「取り込みを元に戻す…」を押します。戻したい取り込みを選んで、「この取り込みの前に戻す」を押します。", "取り込みのたびに、控えがたまります。要らない古い控えは、同じ窓で選んで、「選んだ控えを削除…」を押します。削除した控えは、ごみ箱へ移ります。削除すると、その時点へは戻せなくなります。", "共有フォルダなど、ごみ箱を使えない場所では、完全に削除するかを尋ねます。「完全に削除する」を押すと、ごみ箱にも残らず、元に戻せません。", "操作を試したいときは、見本の患者「見本 花子」を使ってください。全体症例の「集計に含める」のチェックは、はじめから外してあるので、集計には入りません。", "見本の患者が要らなくなったら、Mac は Finder、Windows はエクスプローラーで保存場所を開いて、「1234_見本 花子」のフォルダを消してください。"], "next": -1, "prev": 17}];
+    const player = document.getElementById("player");
+    const buttons = [...document.querySelectorAll(".chapter")];
+    // ready[i]: true＝サムネイル（番号.jpg）が読めた＝動画がある、false＝準備中、undefined＝確かめている途中
+    const ready = [];
+    let current = 0;
+
+    function setNote(text) {
+        document.getElementById("wait-note").textContent = text;
+    }
+
+    function show(i, play) {
+        current = i;
+        const v = videos[i];
+        document.getElementById("vid-error").hidden = true;
+        document.getElementById("now-num").textContent = v.no;
+        document.getElementById("now-name").textContent = v.title;
+        buttons.forEach((b, k) => {
+            b.classList.toggle("on", k === i);
+            if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+        });
+        document.getElementById("prev").disabled = v.prev < 0;
+        document.getElementById("next").disabled = v.next < 0;
+        const box = document.getElementById("text");
+        box.replaceChildren(
+            Object.assign(document.createElement("p"), { className: "text-head", textContent: v.no + "　" + v.title }),
+            ...v.text.map(t => Object.assign(document.createElement("p"), { textContent: t })));
+        const wait = document.getElementById("wait");
+        if (ready[i] === true) {
+            wait.hidden = true;
+            player.hidden = false;
+            player.poster = v.no + ".jpg";
+            player.src = v.no + ".mp4";
+            if (play) player.play().catch(() => {});
+        } else {
+            player.pause();
+            player.removeAttribute("src");
+            player.removeAttribute("poster");
+            player.load();
+            player.hidden = true;
+            wait.hidden = false;
+            document.getElementById("wait-title").textContent = ready[i] === false ? "準備中" : "";
+            setNote(ready[i] === false ? "この動画は、ただいま準備中です。下の「説明を文字で読む」で、同じ内容を読めます。" : "読み込んでいます…");
+        }
+        if (play) document.querySelector(".screen").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // サムネイル（番号.jpg）があるかで、動画があるかを見分ける。置いたら、ページを直さなくても再生できる
+    videos.forEach((v, i) => {
+        const img = new Image();
+        img.alt = "";
+        img.onload = () => {
+            ready[i] = true;
+            const b = buttons[i];
+            b.classList.add("ready");
+            b.querySelector(".thumb").replaceChildren(img);
+            if (current === i) show(i, false);
+        };
+        img.onerror = () => {
+            ready[i] = false;
+            if (current === i) show(i, false);
+        };
+        img.src = v.no + ".jpg";
+    });
+
+    buttons.forEach(b => b.addEventListener("click", () => show(Number(b.dataset.i), true)));
+    document.getElementById("prev").addEventListener("click", () => show(videos[current].prev, true));
+    document.getElementById("next").addEventListener("click", () => show(videos[current].next, true));
+    document.getElementById("to-text").addEventListener("click", () => {
+        const box = document.getElementById("text-box");
+        box.open = true;
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+        box.querySelector("summary").focus({ preventScroll: true });
+    });
+    // 動画を読み込めなかったときは、日本語で案内する（サムネイルはあるのに mp4 が読めないとき）
+    player.addEventListener("error", () => { if (player.getAttribute("src")) document.getElementById("vid-error").hidden = false; });
+    document.getElementById("reload").addEventListener("click", () => location.reload());
+    // 動画の長さが分かったら、一覧の「約○分」を実際の長さに置き換える
+    player.addEventListener("loadedmetadata", () => {
+        const s = Math.round(player.duration);
+        if (!isFinite(s)) return;
+        buttons[current].querySelector(".len").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    });
+    player.addEventListener("ended", () => {
+        const n = videos[current].next;
+        if (document.getElementById("auto").checked && n >= 0) show(n, ready[n] === true);
+    });
+    // ページの名前のあとに #3-1 などを付けると、その動画を出す（「どこから見ればよいか」のリンクも同じ）
+    function fromHash(play) {
+        const i = videos.findIndex(v => "#" + v.no === location.hash);
+        if (i >= 0) show(i, play);
+        return i;
+    }
+    window.addEventListener("hashchange", () => fromHash(true));
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+        if (!videos.some(v => "#" + v.no === a.getAttribute("href"))) return;   // #related など、動画でないリンクはそのまま
+        e.preventDefault();
+        history.replaceState(null, "", a.getAttribute("href"));
+        fromHash(true);
+    }));
+    if (fromHash(false) < 0) show(0, false);
+    // 出来上がりの見本：小さい画像を押すと、大きく見る（スクリプトが動かないときは、画像のファイルがそのまま開く）
+    const shots = [...document.querySelectorAll(".shot")];
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewer-img");
+    let shotIndex = 0, shotFrom = null;
+    function showShot(i) {
+        shotIndex = i;
+        const a = shots[i];
+        viewerImg.src = a.getAttribute("href");
+        viewerImg.alt = a.dataset.title;
+        const t = document.getElementById("viewer-title");
+        t.replaceChildren(Object.assign(document.createElement("b"), { textContent: (i + 1) + " / " + shots.length }),
+                          document.createTextNode(a.dataset.title));
+        document.getElementById("viewer-prev").disabled = i === 0;
+        document.getElementById("viewer-next").disabled = i === shots.length - 1;
+    }
+    function closeViewer() {
+        viewer.hidden = true;
+        viewerImg.removeAttribute("src");
+        document.body.style.overflow = "";
+        if (shotFrom) shotFrom.focus();
+    }
+    shots.forEach((a, i) => a.addEventListener("click", e => {
+        e.preventDefault();
+        shotFrom = a;
+        showShot(i);
+        viewer.hidden = false;
+        document.body.style.overflow = "hidden";
+        document.getElementById("viewer-close").focus();
+    }));
+    document.getElementById("viewer-close").addEventListener("click", closeViewer);
+    document.getElementById("viewer-prev").addEventListener("click", () => { if (shotIndex > 0) showShot(shotIndex - 1); });
+    document.getElementById("viewer-next").addEventListener("click", () => { if (shotIndex < shots.length - 1) showShot(shotIndex + 1); });
+    viewer.addEventListener("click", e => { if (e.target === viewer || e.target.classList.contains("stage")) closeViewer(); });
+    document.addEventListener("keydown", e => {
+        if (viewer.hidden) return;
+        if (e.key === "Escape") closeViewer();
+        else if (e.key === "ArrowLeft" && shotIndex > 0) showShot(shotIndex - 1);
+        else if (e.key === "ArrowRight" && shotIndex < shots.length - 1) showShot(shotIndex + 1);
+    });
+</script>
+</body>
+</html>
